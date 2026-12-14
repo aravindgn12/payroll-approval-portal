@@ -11,7 +11,7 @@ export default function LandingPage() {
   return (
     <main className="payroll-intro">
       <div className="payroll-wrap">
-        <header><strong>◈ &nbsp; Payroll sandbox</strong><span>LOCAL DEMO</span></header>
+        <header><strong>◈ &nbsp; Payroll Approval Portal</strong><span>LOCAL DEMO</span></header>
         <section>
           <div className="payroll-kicker">OPERATIONS &nbsp; / &nbsp; BATCH PAYMENTS</div>
           <h1>From payroll entry<br />to <em>final approval.</em></h1>

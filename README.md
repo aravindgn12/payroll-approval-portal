@@ -1,8 +1,8 @@
-![Payroll Management · Batch entry   /   Approval rules   /   Account statements](docs/header.svg)
+![Payroll Approval Portal · Batch entry   /   Approval rules   /   Account statements](docs/header.svg)
 
 ![Java 17](https://img.shields.io/badge/Java%2017-1354a8?style=flat-square) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-076880?style=flat-square) ![React](https://img.shields.io/badge/React-623bac?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1354a8?style=flat-square)
 
-# Payroll Management System
+# Payroll Approval Portal
 
 A local simulation of a payroll review. An operator enters payments manually or imports a spreadsheet. The API calculates the total and the number of distinct approvals required. Approvers review individual batches and confirm decisions with their own passwords.
 
@@ -32,6 +32,22 @@ flowchart LR
 For INR batches the first threshold is ₹1,000,000 inclusive for one approval. Amounts above that and below ₹2,500,000 require two. At ₹2,500,000 or more, three are required. The [creation service](backend/src/main/java/com/payrollbackend/service/US3_PayrollCreationService.java) uses fixed demonstration rates for USD and EUR.
 
 ## Run locally
+
+### Quick start with Docker Compose
+
+From the repository root, use Bash, OpenSSL and Docker Compose v2. Each session generates fresh demo credentials. The frontend proxies API calls to Spring Boot and only the web port is bound to loopback.
+
+```bash
+source scripts/demo-env.sh
+docker compose up --build --wait
+python3 scripts/check_demo.py
+```
+
+The optional Python check submits a synthetic ₹125 batch, approves it and verifies the simulated debit in PostgreSQL. Visit [the portal](http://localhost:3000) and sign in as `operator` or `approver`. In a private terminal, use `echo "$OPERATOR_PASSWORD"` or `echo "$APPROVER_PASSWORD"` to view the corresponding temporary password. Two additional logins use `APPROVER2_PASSWORD` and `APPROVER3_PASSWORD`.
+
+Keep the same terminal open for `docker compose down`. The database is disposable and loses all data on stop. The API examples below use port `8080` for local development. In Compose use port `3000`.
+
+### Local development
 
 Use JDK 17, Maven 3.9, Node.js 22 with npm, OpenSSL and PostgreSQL. Create a dedicated local role named `payroll` and a fresh database it owns. In a Bash terminal with PostgreSQL administration access, run the following once.
 
