@@ -1,6 +1,6 @@
 ![Payroll Approval Portal · Batch entry   /   Approval rules   /   Account statements](docs/header.svg)
 
-![Java 17](https://img.shields.io/badge/Java%2017-1354a8?style=flat-square) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-076880?style=flat-square) ![React](https://img.shields.io/badge/React-623bac?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1354a8?style=flat-square)
+![Java 17](docs/stack/java-17.svg) ![Spring Boot](docs/stack/spring-boot.svg) ![React](docs/stack/react.svg) ![PostgreSQL](docs/stack/postgresql.svg)
 
 # Payroll Approval Portal
 
