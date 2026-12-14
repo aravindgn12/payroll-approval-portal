@@ -1,8 +1,13 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("the public walkthrough provides a sign-in route", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /sign in to the demo/i })).toHaveAttribute("href", "/login");
+});
+
+test("an unsigned visitor cannot open the manual batch form", () => {
+  window.history.pushState({}, "", "/payments/manual");
+  render(<App />);
+  expect(window.location.pathname).toBe("/");
 });

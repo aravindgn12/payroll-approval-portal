@@ -1,5 +1,5 @@
 {
-  "name": "userstory-2",
+  "name": "payroll-approval-portal",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -43,5 +43,11 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router-dom$": "<rootDir>/node_modules/react-router/dist/development/index.js",
+      "^axios$": "<rootDir>/node_modules/axios/dist/node/axios.cjs"
+    }
   }
 }

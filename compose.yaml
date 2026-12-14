@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: payroll
+      POSTGRES_DB: payroll
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "payroll", "-d", "payroll"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  api:
+    build: backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/payroll
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DDL_MODE: update
+      DEMO_SEED: "true"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?Set OPERATOR_PASSWORD}
+      APPROVER_PASSWORD: ${APPROVER_PASSWORD:?Set APPROVER_PASSWORD}
+      APPROVER2_PASSWORD: ${APPROVER2_PASSWORD:?Set APPROVER2_PASSWORD}
+      APPROVER3_PASSWORD: ${APPROVER3_PASSWORD:?Set APPROVER3_PASSWORD}
+  web:
+    build: frontend
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:3000:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 40

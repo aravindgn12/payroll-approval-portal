@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState, useEffect } from "react";
 import PayrollList from "./PayrollList";
 
@@ -7,7 +8,7 @@ function ApproveHome() {
   const token = localStorage.getItem("authToken"); 
   // Fetch batches for approval (mapped into UI shape)
   useEffect(() => {
-    fetch("http://localhost:8080/api/us5/approval/pending", {
+    fetch(`${API_ORIGIN}/api/us5/approval/pending`, {
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,

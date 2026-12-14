@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Modal, Button } from "react-bootstrap";
@@ -43,7 +44,7 @@ function PayrollList({
 
   const refreshAll = async () => {
     // Pending approvals
-    const bRes = await fetch("http://localhost:8080/api/us5/approval/pending", {
+    const bRes = await fetch(`${API_ORIGIN}/api/us5/approval/pending`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
@@ -67,7 +68,7 @@ function PayrollList({
     setBatches(mapped);
 
     // Processed batches (not strictly needed for this page, but keep state consistent)
-    const pRes = await fetch("http://localhost:8080/api/us5/approval/processed", {
+    const pRes = await fetch(`${API_ORIGIN}/api/us5/approval/processed`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
@@ -80,8 +81,8 @@ function PayrollList({
   const confirmAction = async () => {
   try {
     const endpoint = actionType === "approve"
-      ? "http://localhost:8080/api/us5/approval/approve"
-      : "http://localhost:8080/api/us5/approval/reject";
+      ? `${API_ORIGIN}/api/us5/approval/approve`
+      : `${API_ORIGIN}/api/us5/approval/reject`;
     const reqBody = {
       batchReferences: selectedIds,
       password: password,

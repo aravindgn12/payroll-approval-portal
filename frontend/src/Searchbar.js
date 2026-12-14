@@ -1,5 +1,10 @@
 import React, { useState } from "react";
 
+export function csvField(value) {
+  const safe = /^\s*[=+@-]/.test(value) ? "'" + value : value;
+  return '"' + safe.replace(/"/g, '""') + '"';
+}
+
 const SearchBar = ({ filters, setFilters }) => {
   const [showFilter, setShowFilter] = useState(false);
   const [showSort, setShowSort] = useState(false);
@@ -10,7 +15,7 @@ const SearchBar = ({ filters, setFilters }) => {
     const csv = Array.from(rows)
       .map((row) =>
         Array.from(row.cells)
-          .map((cell) => "${cell.innerText}")
+          .map((cell) => csvField(cell.innerText))
           .join(",")
       )
       .join("\n");
@@ -20,6 +25,7 @@ const SearchBar = ({ filters, setFilters }) => {
     link.href = URL.createObjectURL(blob);
     link.download = "Payroll_List.csv";
     link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
 
   return (
