@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -13,7 +14,7 @@ function BatchDetails() {
 
   useEffect(() => {
     // 1. Fetch Batch Details
-    fetch(`http://localhost:8080/api/us4/batch/${id}`, {
+    fetch(`${API_ORIGIN}/api/us4/batch/${id}`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
@@ -21,13 +22,12 @@ function BatchDetails() {
     })
       .then(res => res.json())
       .then(data => {
-        console.log("Batch Data:", data); // <-- Add this to see what you're getting
         setBatch(data);
       })
       .catch(() => setBatch(null));
 
     // 2. Fetch Payment Details
-    fetch(`http://localhost:8080/api/us4/batch/${id}/payments`, {
+    fetch(`${API_ORIGIN}/api/us4/batch/${id}/payments`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json"
@@ -35,7 +35,6 @@ function BatchDetails() {
     })
       .then(res => res.json())
       .then(data => {
-        console.log("Payments Data:", data); // <-- Add this to see what you're getting
         setPayments(data);
       })
       .catch(() => setPayments([]));

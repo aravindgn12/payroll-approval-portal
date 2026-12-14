@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState, useEffect } from "react";
 import "react-datepicker/dist/react-datepicker.css";
 import { Link } from "react-router-dom";
@@ -27,12 +28,12 @@ function PayrollManual() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [batchGrid, setBatchGrid] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   // Fetch all accounts for dropdown
   useEffect(() => {
     const token = localStorage.getItem("authToken");
-    fetch("http://localhost:8080/api/accounts", {
+    fetch(`${API_ORIGIN}/api/accounts`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
@@ -50,7 +51,7 @@ function PayrollManual() {
       return;
     }
     const token = localStorage.getItem("authToken");
-    fetch(`http://localhost:8080/api/accounts/${filters.debitAccount}`, {
+    fetch(`${API_ORIGIN}/api/accounts/${filters.debitAccount}`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json",
@@ -77,7 +78,7 @@ function PayrollManual() {
 
   const fetchBatchGrid = () => {
     const token = localStorage.getItem("authToken");
-    fetch("http://localhost:8080/api/us3/batch/grid", {
+    fetch(`${API_ORIGIN}/api/us3/batch/grid`, {
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
@@ -191,7 +192,7 @@ function PayrollManual() {
     const token = localStorage.getItem('authToken');
     const batchData = {
       batchReference: "BATCH" + Date.now(),
-      createdBy: "admin",
+      createdBy: localStorage.getItem("username"),
       createdAt: new Date().toISOString(),
       debitAccount: { id: filters.debitAccount },
       maxDebitAmount: Math.max(...employees.map(emp => Number(emp.salary) || 0)),
@@ -208,7 +209,7 @@ function PayrollManual() {
       currency: selectedCurrency,
     };
 
-    fetch("http://localhost:8080/api/us3/batch", {
+    fetch(`${API_ORIGIN}/api/us3/batch`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

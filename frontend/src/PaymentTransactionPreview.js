@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState, useEffect } from 'react';
 import BatchList from './TransactionList';
 import BatchPreview from './TransactionPreview';
@@ -10,7 +11,7 @@ export default function PaymentTransactionPreview() {
 
   // List of batch summaries
   useEffect(() => {
-    fetch('http://localhost:8080/api/us6/print/batches', {
+    fetch(`${API_ORIGIN}/api/us6/print/batches`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("authToken")}`,
         "Content-Type": "application/json"
@@ -25,7 +26,7 @@ export default function PaymentTransactionPreview() {
   useEffect(() => {
     selectedIds.forEach(batchReference => {
       if (!detailsMap[batchReference]) {
-        fetch(`http://localhost:8080/api/us6/print/batch/${batchReference}`, {
+        fetch(`${API_ORIGIN}/api/us6/print/batch/${batchReference}`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
             "Content-Type": "application/json"
