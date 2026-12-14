@@ -110,7 +110,7 @@ function LoginPage() {
         <div className="branding-content">
           <div className="logo-container">
 
-            <h1 className="brand-title">Payroll Management</h1>
+            <h1 className="brand-title">Payroll Approval Portal</h1>
             <p className="brand-subtitle">Local workflow demo</p>
           </div>
 

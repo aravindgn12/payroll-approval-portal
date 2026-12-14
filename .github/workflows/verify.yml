@@ -28,3 +28,14 @@ jobs:
       - run: npm ci
       - run: npm test -- --watchAll=false --runInBand
       - run: npm run build
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise the Compose demo with PostgreSQL
+        run: |
+          source scripts/demo-env.sh
+          trap 'docker compose down' EXIT
+          docker compose up --build --wait
+          python3 scripts/check_demo.py

@@ -22,7 +22,7 @@ const Navbar = ({
         </button>
         <Link className="navbar-brand navbar-brand-custom" to="/homepage">
          
-          <span>Payroll sandbox</span>
+          <span>Payroll Approval Portal</span>
         </Link>
       </div>
 
