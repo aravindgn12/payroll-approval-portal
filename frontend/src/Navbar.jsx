@@ -20,9 +20,9 @@ const Navbar = ({
         >
           <i className={`bi ${sidebarOpen ? 'bi-x-lg' : 'bi-list'}`}></i>
         </button>
-        <Link className="navbar-brand navbar-brand-custom" to="/">
+        <Link className="navbar-brand navbar-brand-custom" to="/homepage">
          
-          <span>Standard Chartered</span>
+          <span>Payroll sandbox</span>
         </Link>
       </div>
 

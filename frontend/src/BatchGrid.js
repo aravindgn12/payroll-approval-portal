@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useEffect, useState } from "react";
 
 const BatchGrid = () => {
@@ -8,7 +9,7 @@ const BatchGrid = () => {
   useEffect(() => {
       const token = localStorage.getItem("authToken");
 
-    fetch("http://localhost:8080/api/us3/batch/grid",{
+    fetch(`${API_ORIGIN}/api/us3/batch/grid`,{
        headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${token}`

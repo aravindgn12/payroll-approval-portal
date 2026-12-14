@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState, useEffect } from "react";
 import AccountTable from "./AccountTable";
 import TransactionTable from "./TransactionTable";
@@ -14,7 +15,7 @@ const AccountTransaction = () => {
 
   useEffect(() => {
     const token = localStorage.getItem("authToken");
-    fetch("http://localhost:8080/api/accounts", {
+    fetch(`${API_ORIGIN}/api/accounts`, {
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json"
@@ -45,7 +46,7 @@ const AccountTransaction = () => {
     // --- THIS IS THE FIX ---
 
   // 1. Build the base URL
-  const baseUrl = `http://localhost:8080/api/account-statement/${accObj.number}/statement`;
+  const baseUrl = `${API_ORIGIN}/api/account-statement/${accObj.number}/statement`;
 
   // 2. Create URL parameters
   const params = new URLSearchParams();

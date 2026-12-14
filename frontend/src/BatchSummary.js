@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
@@ -13,7 +14,7 @@ const BatchSummary = () => {
   const isOperator = userRoles.includes("OPERATOR");
  
   useEffect(() => {
-    fetch(`http://localhost:8080/api/us4/batch/${batchesRef}`, {
+    fetch(`${API_ORIGIN}/api/us4/batch/${batchesRef}`, {
       headers: {
         "Authorization": `Bearer ${token}`,
         "Content-Type": "application/json"
@@ -27,7 +28,7 @@ const BatchSummary = () => {
       })
       .then((data) => setBatch(data))
       .catch((err) => console.error("Error fetching batch:", err));
-  }, [batchesRef]);
+  }, [batchesRef, token]);
 
   if (!batch) return <p>Loading...</p>;
 
@@ -55,7 +56,7 @@ const BatchSummary = () => {
   const saveEdit = async (paymentId) => {
     try {
       setSaving(true);
-      const res = await fetch(`http://localhost:8080/api/batch/payment/${paymentId}`, {
+      const res = await fetch(`${API_ORIGIN}/api/us3/batch/payment/${paymentId}`, {
         method: "PUT",
         headers: {
           "Authorization": `Bearer ${localStorage.getItem("authToken")}`,
@@ -81,7 +82,7 @@ const BatchSummary = () => {
     if (!isOperator) return;
     if (!window.confirm("Delete this transaction?")) return;
     try {
-      const res = await fetch(`http://localhost:8080/api/batch/payment/${paymentId}`, {
+      const res = await fetch(`${API_ORIGIN}/api/us3/batch/payment/${paymentId}`, {
         method: "DELETE",
         headers: {
           "Authorization": `Bearer ${token}`,

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -16,7 +17,7 @@ function ProcessedBatches() {
       setLoading(true);
       try {
         // ✅ CORRECT ENDPOINT - matches Swagger documentation
-        const res = await fetch("http://localhost:8080/api/us5/approval/processed", {
+        const res = await fetch(`${API_ORIGIN}/api/us5/approval/processed`, {
           headers: {
             "Authorization": `Bearer ${token}`,
             "Content-Type": "application/json"

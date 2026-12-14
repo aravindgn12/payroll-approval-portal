@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "./api";
 import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Controls from "./Searchbar";
@@ -28,13 +29,13 @@ const Payroll = () => {
 
   // 2. === FIX: ADDED AUTH TOKEN TO API CALLS ===
   // Create an axios instance that automatically includes the token
-  const api = axios.create({
-    baseURL: "http://localhost:8080/api/us4/batch", // User Story 4: Batch Summary
+  const api = useMemo(() => axios.create({
+    baseURL: `${API_ORIGIN}/api/us4/batch`, // User Story 4: Batch Summary
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${token}`
     }
-  });
+  }), [token]);
 
   // Fetch batch data from backend
   useEffect(() => {
@@ -58,14 +59,14 @@ const Payroll = () => {
       .catch((err) => {
         console.error("Error fetching batches:", err);
       });
-  }, []); // Empty array means this runs once on load
+  }, [api]);
 
   // DELETE Batch
-  const handleDel = async (idx) => {
-    const batch = tableData[idx];
+  const handleDel = async (batch) => {
+    if (!window.confirm(`Delete batch ${batch.batchRefNo}?`)) return;
     try {
-      await api.delete(`/${batch.batchRefNo}`); // Uses api instance with auth
-      const newData = tableData.filter((_, i) => i !== idx);
+      await api.delete(`${API_ORIGIN}/api/us3/batch/${encodeURIComponent(batch.batchRefNo)}`); // Uses api instance with auth
+      const newData = tableData.filter(row => row.batchRefNo !== batch.batchRefNo);
       setTableData(newData);
       setOpenMenu(null);
     } catch (error) {
@@ -74,18 +75,12 @@ const Payroll = () => {
   };
 
   // Edit & Save
-  const handleEditClick = (i) => {
-    setEditIndex(i);
-    setEditValues(tableData[i]);
-    setOpenMenu(null);
-  };
-
   const handleSave = async () => {
     try {
       const updatedBatch = { ...editValues };
       // Backend expects the original API format, not the mapped one
       // You may need to "un-map" your data before sending it
-      await api.put(`/${updatedBatch.batchRefNo}`, updatedBatch); // Uses api instance with auth
+      await api.put(`${API_ORIGIN}/api/us3/batch/${encodeURIComponent(updatedBatch.batchRefNo)}`, updatedBatch); // Uses api instance with auth
       
       const newData = [...tableData];
       newData[editIndex] = updatedBatch;
@@ -299,7 +294,7 @@ const Payroll = () => {
                               <>
                                 <button
                                   className="btn btn-sm btn-outline-danger w-100"
-                                  onClick={() => handleDel(i)}
+                                  onClick={() => handleDel(batch)}
                                 >
                                   Delete
                                 </button>
